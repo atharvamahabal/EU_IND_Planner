@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU ↔ India Options Planner</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        .flow-container {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            background-color: #f9fafb;
+        }
+        .flow-question {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        .flow-advice {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-yes {
+            background-color: #10b981;
+            color: white;
+        }
+        .btn-yes:hover {
+            background-color: #059669;
+        }
+        .btn-no {
+            background-color: #ef4444;
+            color: white;
+        }
+        .btn-no:hover {
+            background-color: #dc2626;
+        }
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: #1f2937;
+            border: 1px solid #e5e7eb;
+        }
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+        .flow-actions {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .flow-actions-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .flow-actions-list {
+            color: #4b5563;
+        }
+        .flow-path {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .crumb {
+            background-color: #e5e7eb;
+            color: #4b5563;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+        }
+        .nav-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>EU ↔ India Options Planner</h1>
+    <p class="subtitle">Find the right plan for you and your partner</p>
+    
+    <div class="flow-container">
+        <div class="flow-path" id="flowPath"></div>
+        <p class="flow-question" id="flowQuestion"></p>
+        <p class="flow-advice" id="flowAdvice"></p>
+        
+        <div class="btn-group">
+            <button class="btn-yes" id="flowYesBtn">Yes</button>
+            <button class="btn-no" id="flowNoBtn">No</button>
+            <button class="btn-secondary" id="flowBackBtn" disabled>Back</button>
+        </div>
+        
+        <div class="flow-actions" id="flowActions">
+            <p class="flow-actions-title">What you can do next:</p>
+            <div class="flow-actions-list" id="flowActionsList"></div>
+        </div>
+    </div>
+    
+    <div class="btn-group">
+        <a href="options.html" class="nav-link">View All 50 Options →</a>
+    </div>
+
+    <script>
+        const flowNodes = {
+            start: {
+                q: "Do you both want to live abroad within the next 12–18 months?",
+                advice: "Start with timeline clarity. This prevents endless debating and turns it into a decision.",
+                actions: [
+                    "If Yes: pick a target country set and start sponsorship-first applications.",
+                    "If No: optimize India roles/work culture and revisit with stronger leverage."
+                ],
+                yes: "visaReady",
+                no: "indiaUpgrade"
+            },
+            visaReady: {
+                q: "Are you willing to move only after at least one signed offer with a clear visa path?",
+                advice: "This is the biggest risk-control lever when you're worried about instability.",
+                actions: [
+                    "Yes: treat the job offer as the gate; no quitting on hope.",
+                    "No: set a strict runway + stop-loss date; choose a less risky city."
+                ],
+                yes: "oneOrBoth",
+                no: "riskControl"
+            },
+            oneOrBoth: {
+                q: "Do you need to move together (avoid long-distance)?",
+                advice: "Moving together reduces relationship stress, but can slow down timelines.",
+                actions: [
+                    "Yes: apply in parallel and move only when both have offers OR a spouse route applies.",
+                    "No: one can go first, but set a max long-distance window."
+                ],
+                yes: "together",
+                no: "oneFirst"
+            },
+            together: {
+                q: "Is marriage-first on the table if it helps align visas/plans?",
+                advice: "Marriage can simplify some routes, but it's a personal decision. Don't do it only for paperwork.",
+                actions: [
+                    "Yes: validate spouse work rights per country and plan a single move.",
+                    "No: stick to dual-offer or same-company strategy."
+                ],
+                yes: "endMarriage",
+                no: "endDualOffer"
+            },
+            oneFirst: {
+                q: "Who has higher probability to get an EU offer first right now?",
+                advice: "Be brutally realistic: which profile is currently more sponsor-ready?",
+                actions: [
+                    "If developer: you go first (Scenario A3).",
+                    "If UI/UX: partner goes first (Scenario A4).",
+                    "If unsure: run an 8-week prep sprint first (Scenario D6)."
+                ],
+                yes: "endYouFirst",
+                no: "endSheFirst"
+            },
+            riskControl: {
+                q: "Do you have a financial runway that can handle delays (rent + job search) without panic?",
+                advice: "A runway turns a risky plan into a manageable experiment.",
+                actions: [
+                    "Yes: attempt EU with a stop-loss trigger (Scenario A13).",
+                    "No: do India-first savings and preparation (Scenario B4)."
+                ],
+                yes: "endStopLoss",
+                no: "endIndiaRunway"
+            },
+            indiaUpgrade: {
+                q: "Is the real problem 'country' or 'team/culture'?",
+                advice: "If it's culture, you can often fix it in India by choosing better teams and managers.",
+                actions: [
+                    "If culture: target remote-first/product orgs in India (Scenario D1).",
+                    "If truly market scope: build EU-ready portfolios and re-evaluate (Scenario D6)."
+                ],
+                yes: "endIndiaCulture",
+                no: "endIndiaScope"
+            },
+            endMarriage: {
+                q: "Decision: Marriage-first + planned relocation",
+                advice: "Pick a country, validate spouse rights, then let one job anchor the move.",
+                actions: ["Try Scenario B1, B2, or B3, and keep Scenario A13 as your safety net."],
+                yes: "endMarriage",
+                no: "endMarriage"
+            },
+            endDualOffer: {
+                q: "Decision: Dual-offer move together",
+                advice: "Best for avoiding long-distance; requires patience and disciplined applications.",
+                actions: ["Try Scenario A1, A2, or A6."],
+                yes: "endDualOffer",
+                no: "endDualOffer"
+            },
+            endYouFirst: {
+                q: "Decision: You move first (developer anchor)",
+                advice: "Maximize stability of your first role; support partner's portfolio and parallel applications.",
+                actions: ["Try Scenario A3, C1, or C2."],
+                yes: "endYouFirst",
+                no: "endYouFirst"
+            },
+            endSheFirst: {
+                q: "Decision: Partner moves first (UI/UX anchor)",
+                advice: "Make long-distance a time-bound project; you keep stability and apply smartly.",
+                actions: ["Try Scenario A4, C3, or C8."],
+                yes: "endSheFirst",
+                no: "endSheFirst"
+            },
+            endStopLoss: {
+                q: "Decision: EU attempt with stop-loss",
+                advice: "You are allowed to try and also allowed to retreat. Define triggers now, not later.",
+                actions: ["Try Scenario A13 or C7."],
+                yes: "endStopLoss",
+                no: "endStopLoss"
+            },
+            endIndiaRunway: {
+                q: "Decision: India-first (build runway) then EU",
+                advice: "This reduces anxiety and increases offer quality later.",
+                actions: ["Try Scenario B4 or D6."],
+                yes: "endIndiaRunway",
+                no: "endIndiaRunway"
+            },
+            endIndiaCulture: {
+                q: "Decision: Fix culture in India first",
+                advice: "Choose teams intentionally; interview the manager and the process.",
+                actions: ["Try Scenario D1, D2, or D8."],
+                yes: "endIndiaCulture",
+                no: "endIndiaCulture"
+            },
+            endIndiaScope: {
+                q: "Decision: Build scope then reconsider EU",
+                advice: "Increase partner's sponsorship readiness (design experience + portfolio) while you keep leveling.",
+                actions: ["Try Scenario D6, D7, or D10."],
+                yes: "endIndiaScope",
+                no: "endIndiaScope"
+            }
+        };
+
+        let flowHistory = ["start"];
+
+        const flowPathEl = document.getElementById('flowPath');
+        const flowQuestionEl = document.getElementById('flowQuestion');
+        const flowAdviceEl = document.getElementById('flowAdvice');
+        const flowActionsListEl = document.getElementById('flowActionsList');
+        const flowYesBtn = document.getElementById('flowYesBtn');
+        const flowNoBtn = document.getElementById('flowNoBtn');
+        const flowBackBtn = document.getElementById('flowBackBtn');
+
+        function flowCurrentKey() {
+            return flowHistory[flowHistory.length - 1];
+        }
+
+        function flowRender() {
+            const key = flowCurrentKey();
+            const node = flowNodes[key];
+            
+            flowPathEl.innerHTML = flowHistory.map((k, idx) => {
+                const label = idx === 0 ? "Start" : (idx === flowHistory.length - 1 ? "Now" : "Step");
+                return `<span class="crumb">${label}</span>`;
+            }).join("");
+            
+            flowQuestionEl.textContent = node.q;
+            flowAdviceEl.textContent = node.advice;
+            
+            flowActionsListEl.innerHTML = (node.actions || []).map(a => `• ${a}`).join("<br>");
+            
+            flowBackBtn.disabled = flowHistory.length <= 1;
+        }
+
+        function flowStep(answer) {
+            const key = flowCurrentKey();
+            const node = flowNodes[key];
+            const next = answer === "yes" ? node.yes : node.no;
+            if (!next || !flowNodes[next]) return;
+            flowHistory.push(next);
+            flowRender();
+        }
+
+        function flowBack() {
+            if (flowHistory.length <= 1) return;
+            flowHistory.pop();
+            flowRender();
+        }
+
+        flowYesBtn.addEventListener('click', () => flowStep('yes'));
+        flowNoBtn.addEventListener('click', () => flowStep('no'));
+        flowBackBtn.addEventListener('click', flowBack);
+
+        flowRender();
+    </script>
+</body>
+</html>

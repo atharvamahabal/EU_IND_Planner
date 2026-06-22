@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All 50 Options - EU ↔ India Options Planner</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #ffffff;
+            color: #1f2937;
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        .nav-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+        .controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            background-color: #f9fafb;
+        }
+        .control {
+            flex: 1 1 200px;
+        }
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+        .chips {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .chip {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid #e5e7eb;
+            background-color: #f3f4f6;
+            cursor: pointer;
+            font-size: 0.875rem;
+            color: #374151;
+            transition: all 0.2s ease;
+        }
+        .chip.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        .scenario-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            background-color: #ffffff;
+        }
+        .scenario-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .scenario-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+        }
+        .scenario-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+        .tag-Europe {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        .tag-India {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .tag-Hybrid {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .tag-Risky {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .scenario-desc {
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+        .scenario-consider {
+            padding: 1rem;
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            color: #374151;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        .scenario-consider strong {
+            color: #111827;
+        }
+        .scenario-steps {
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        .step-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 9999px;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+        .step-text {
+            color: #4b5563;
+            font-size: 0.875rem;
+        }
+        .kpi {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .kpi-item {
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .kpi-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #111827;
+        }
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <h1>All 50 Options</h1>
+    <p class="subtitle">Browse all available scenarios</p>
+    
+    <a href="index.html" class="nav-link">← Back to Decision Flow</a>
+    
+    <div class="kpi">
+        <div class="kpi-item">
+            <div class="kpi-value" id="kpiCount">50</div>
+            <div class="kpi-label">Total Scenarios</div>
+        </div>
+        <div class="kpi-item">
+            <div class="kpi-value" id="kpiShown">50</div>
+            <div class="kpi-label">Visible Scenarios</div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <div class="control">
+            <label for="search">Search</label>
+            <input type="text" id="search" placeholder="Search scenarios...">
+        </div>
+        <div class="control">
+            <label for="sort">Sort</label>
+            <select id="sort">
+                <option value="recommended">Recommended</option>
+                <option value="title">Title (A–Z)</option>
+                <option value="riskLow">Low Risk First</option>
+                <option value="riskHigh">High Risk First</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="chips" id="chips">
+        <div class="chip active" data-filter="all">All</div>
+        <div class="chip" data-filter="Europe">Europe</div>
+        <div class="chip" data-filter="India">India</div>
+        <div class="chip" data-filter="Hybrid">Hybrid</div>
+        <div class="chip" data-filter="Risky">Risky</div>
+    </div>
+    
+    <div class="scenarios-grid" id="scenariosGrid"></div>
+
+    <script>
+        const scenarios = [
+            { id: 1, title: "A1: Both EU jobs first — Same city, move together", category: "Europe", risk: 4, desc: "Both secure EU jobs in the same city and move together with zero separation, enjoying a clean start and full dual income.", consider: "Hard to sync timing, rare to get offers in the same city, and may require a longer wait.", steps: ["Pick 2–3 target EU cities with strong tech/design demand.", "Align portfolios: UI/UX case studies + measurable impact; developer resume with outcomes + tech depth.", "Apply in weekly sprints; track rejections/feedback; iterate CV/portfolio every 2 weeks.", "Budget runway: set a minimum savings buffer; avoid resigning before signed offers unless necessary."] },
+            { id: 2, title: "A2: Both EU jobs first — Different cities, negotiate", category: "Europe", risk: 3, desc: "Both secure EU jobs in different cities and negotiate (e.g., one may get a relocation upgrade or a transfer later.", consider: "Temporary distance, costly travel between cities, and uncertainty about the timeline to reunite.", steps: ["Agree on a clear timeline to reunite in the same city.", "Negotiate relocation support and remote work options with both employers.", "Set a budget for regular travel and visits.", "Plan regular check-ins to reassess the situation."] },
+            { id: 3, title: "A3: Both EU jobs first — You go first, partner joins on dependent visa", category: "Europe", risk: 3, desc: "You secure an EU job first and your partner joins you later on a dependent visa, which is the fastest path for partner to enter the EU.", consider: "You carry the pressure of anchoring the plan, dependent visa may restrict partner's work initially (country-specific), and partner may feel dependent.", steps: ["Research dependent visa rules for your target country.", "Negotiate relocation support + probation clarity + severance terms.", "Help partner build EU-ready case studies (problem → process → outcome).", "Set a date to revisit: if no traction in X months, pivot to plan B."] },
+            { id: 4, title: "A4: Both EU jobs first — Partner goes first, you join on dependent visa", category: "Europe", risk: 4, desc: "Your partner secures an EU job first and you join later on a dependent visa; partner proves the EU job market is real.", consider: "Your visa depends on partner's status, you leave a senior role in India, and the EU job market for developers is unstable now.", steps: ["Agree a maximum long-distance duration and a check-in cadence.", "You start applying 6–8 weeks before partner moves.", "Keep India role until EU offer; plan overlap for visits if feasible.", "Plan for mental health: routines, communication boundaries, and an exit plan if it drags."] },
+            { id: 5, title: "A5: Both EU jobs first — Remote EU jobs, work from India first", category: "Hybrid", risk: 2, desc: "Both secure remote EU jobs and work from India first, enjoying EU income with India's cost of living and no immediate visa stress.", consider: "Remote EU roles rarely lead to visa sponsorship, time zone issues, and limited growth opportunities in EU teams from India.", steps: ["Target EU companies with distributed teams and clear mobility programs.", "Negotiate future mobility clauses (even if not guaranteed).", "Set strict work-hour boundaries to avoid burnout.", "Use improved international experience to strengthen future EU applications."] },
+            { id: 6, title: "A6: Both EU jobs first — Apply to Netherlands (Amsterdam/Eindhoven)", category: "Europe", risk: 3, desc: "Both focus on the Netherlands, which has English-friendly offices, a mature Design+Dev market, and major companies like ASML, Booking, and Philips HQ.", consider: "High cost of living, competitive market, and Dutch language helps socially.", steps: ["Research cost of living in Amsterdam/Eindhoven.", "Tailor portfolio/resume to Dutch market needs.", "Start learning basic Dutch for daily life integration.", "Apply with referrals + meetups + LinkedIn networking."] },
+            { id: 7, title: "A7: Both EU jobs first — Apply to Germany (Berlin/Munich/Hamburg)", category: "Europe", risk: 3, desc: "Both focus on Germany, which has the largest EU job market, major companies (SAP, BMW, Siemens, Bosch), and the EU Blue Card option.", consider: "German language barrier, job search can take 9 months, and heavy bureaucracy.", steps: ["Check EU Blue Card eligibility requirements.", "Start learning basic German for daily life.", "Tailor resume to German CV standards.", "Prepare for long hiring timelines."] },
+            { id: 8, title: "A8: Both EU jobs first — Apply to Ireland (Dublin: Meta, Google, Amazon)", category: "Europe", risk: 4, desc: "Both focus on Ireland, which is English-speaking, has major tech HQs, and an easy Indian community.", consider: "Very high cost of living, extremely competitive (thousands apply), and many jobs prefer EU citizens first.", steps: ["Research cost of living in Dublin.", "Target companies that have a history of hiring from India.", "Build referrals through LinkedIn and communities.", "Prepare for highly competitive interview processes."] },
+            { id: 9, title: "A9: Both EU jobs first — Apply to Portugal (Lisbon: affordable, growing)", category: "Europe", risk: 3, desc: "Both focus on Portugal, which is an affordable EU option with a tech visa program and English widely spoken.", consider: "Lower salaries vs Germany/Netherlands, smaller market for senior roles, and rapid inflation in Lisbon.", steps: ["Check Portugal tech visa requirements.", "Research salary ranges in Lisbon for your roles.", "Tailor applications to Lisbon-based companies.", "Plan a visit to assess the city and cost of living."] },
+            { id: 10, title: "A10: Both EU jobs first — Apply to Nordic countries (Denmark/Sweden)", category: "Europe", risk: 4, desc: "Both focus on Nordic countries, which offer the best work-life balance in the EU, very high salaries, and a strong design culture.", consider: "Extremely competitive, local language needed eventually, and limited Indian community.", steps: ["Research work-life balance and salary expectations.", "Start learning basic Danish/Swedish.", "Tailor portfolio to Nordic design standards.", "Apply to companies with strong design cultures."] },
+            { id: 11, title: "A11: Both EU jobs first — Join a relocation/EU-focused recruitment firm", category: "Europe", risk: 3, desc: "Both work with a relocation/EU-focused recruitment firm that handles visa + job together and reduces the cold application grind.", consider: "Less control over job choice, recruitment fees may apply, and not all firms are legitimate.", steps: ["Research and vet relocation firms carefully.", "Ask about fees, job guarantees, and success rates.", "Clarify what roles and locations they specialize in.", "Keep your own job search running in parallel."] },
+            { id: 12, title: "A12: Both EU jobs first — Apply via EU Blue Card route", category: "Europe", risk: 2, desc: "Both focus on the EU Blue Card route, which is a legal path for skilled non-EU workers, works across most EU countries, and offers a fast track to PR.", consider: "Requires job offer + degree + minimum salary, bureaucratic process, and country-specific rules differ.", steps: ["Check EU Blue Card requirements for your target country.", "Ensure you meet the minimum salary threshold.", "Gather all necessary documents (degree certificates, job offer, etc.).", "Prepare for bureaucratic processing times."] },
+            { id: 13, title: "A13: Both EU jobs first — If no offers, reassess with new data", category: "Hybrid", risk: 1, desc: "If both fail to secure EU offers, use the experience and data to reassess your plan and set realistic expectations.", consider: "Demoralizing after effort, may cause relationship tension, and time lost.", steps: ["Review what went wrong with your applications.", "Set a timeline to reassess EU options later.", "Focus on improving your profiles in India.", "Use the data to make a more informed next decision."] },
+            { id: 14, title: "B1: Marriage first — Both apply together, move as a couple", category: "Hybrid", risk: 3, desc: "Get married first, then both apply to EU jobs together and move as a couple with spousal support on hard days and expanded visa options.", consider: "Both unemployed in new country = double stress, financial pressure, and risk if only one gets a job.", steps: ["Shortlist countries and validate spouse rights: work authorization, timelines, and requirements.", "Agree on shared finances rules and risk limits.", "Choose one primary country/city and a clear backup.", "Split responsibilities (visa docs, job applications, savings plan)."] },
+            { id: 15, title: "B2: Marriage first — Partner applies first, you follow on spouse visa", category: "Hybrid", risk: 3, desc: "Get married first, your partner applies to EU jobs first, and you follow on a spouse visa; you are legally protected as a spouse.", consider: "Spouse visa rules vary by country, you give up India seniority, and dependent status initially.", steps: ["Check spouse visa rules for your target country.", "Help partner build EU-ready case studies.", "Plan your exit from India carefully.", "Set a timeline for you to find a job after moving."] },
+            { id: 16, title: "B3: Marriage first — You apply first (leverage your 4.5yr exp)", category: "Hybrid", risk: 3, desc: "Get married first, you apply to EU jobs first (leveraging your 4.5 years experience) and your partner joins later.", consider: "Partner waits (which partner may not want), EU dev market is tough right now, and you bear all the pressure.", steps: ["Negotiate relocation support + probation clarity + severance terms.", "Help partner build EU-ready case studies while you apply.", "Set a timeline for partner to join you.", "Plan for the financial and emotional pressure."] },
+            { id: 17, title: "B4: Marriage first — Stay in India 2 years, save, then EU together", category: "India", risk: 1, desc: "Get married first, stay in India for 2 years to save money, build EU networks, and visit to assess options before moving together.", consider: "Partner may feel stalled, your partner may feel the plan keeps shifting, and 2 years feels long.", steps: ["Set a shared savings target.", "Plan a trip to EU to assess cities and job markets.", "Build your EU-ready profiles during this time.", "Set regular check-ins to keep the plan on track."] },
+            { id: 18, title: "B5: Marriage first — Intercontinental: partner EU, you India 1-2 years", category: "Risky", risk: 5, desc: "Get married first, your partner moves to EU while you stay in India for 1-2 years; partner pursues dream, you keep your India income.", consider: "Hard emotionally, India income won't match EU expenses if helping partner, and long-distance after marriage is very tough.", steps: ["Agree on a strict timeline for reuniting.", "Plan regular visits and communication rituals.", "Set a budget for supporting partner if needed.", "Have an exit plan if the distance becomes too hard."] },
+            { id: 19, title: "B6: Marriage first — Take a 3-country EU trip first, then decide", category: "Hybrid", risk: 2, desc: "Get married first, take a 3-country EU trip to see real expat life and gather data before making a decision.", consider: "Tourist experience ≠ work life, holiday mood won't reflect real challenges, and postpones decision.", steps: ["Choose 3 EU countries/cities to visit.", "Plan to meet expats and recruiters during the trip.", "Track real expenses and daily life impressions.", "Use the trip data to make a more informed decision."] },
+            { id: 20, title: "B7: Marriage first — Both target the same company", category: "Europe", risk: 4, desc: "Get married first and both target the same EU company; same office = same city solved, and company may have a relocation package.", consider: "Very rare to both get hired, puts all eggs in one basket, and risk of one not getting an offer.", steps: ["Pick companies with both engineering and design openings.", "Coordinate applications and referral strategy.", "Time interviews to align decisions.", "Avoid tying both fates to one company; keep backups running."] },
+            { id: 21, title: "B8: Marriage first — Partner freelances for EU design clients from India", category: "India", risk: 2, desc: "Get married first and your partner freelances for EU design clients from India, earning EU income while staying in India.", consider: "Freelance isn't the 'EU life' partner wants, no visa pathway from freelancing, and partner may resent the compromise.", steps: ["Help partner build an EU-focused portfolio.", "Target EU design agencies for freelance work.", "Set a timeline to reassess moving to EU.", "Discuss how this fits with partner's long-term goals."] },
+            { id: 22, title: "B9: Marriage first — You get EU PR, partner joins as spouse permanently", category: "Risky", risk: 5, desc: "Get married first, you move to EU alone and get PR, then your partner joins you permanently; very stable once you have PR.", consider: "EU PR takes 5+ years, you need to be in EU alone for years, and extremely long wait for partner.", steps: ["Research PR requirements for your target country.", "Plan for the long separation period.", "Set regular visits and communication rituals.", "Have a backup plan if the separation is too hard."] },
+            { id: 23, title: "B10: Marriage first — Pursue EU startup/innovation visa together", category: "Risky", risk: 4, desc: "Get married first and pursue an EU startup/innovation visa together; both can move on the same visa and have an entrepreneurial path.", consider: "Need a business idea + validation, high uncertainty, and takes significant capital.", steps: ["Research startup/innovation visa requirements for your target country.", "Validate your business idea.", "Plan the capital needed.", "Have a backup plan if the startup doesn't work out."] },
+            { id: 24, title: "C1: Partner goes first — You follow within 3-6 months", category: "Europe", risk: 4, desc: "Your partner goes to EU first and you follow within 3-6 months; minimal separation and partner sets up the base.", consider: "You quit India job in a hurry, may arrive without EU job offer, and financial pressure.", steps: ["Agree on a strict timeline for you to join partner.", "You start applying to EU jobs before partner moves.", "Set a financial buffer for the transition.", "Plan your exit from India carefully."] },
+            { id: 25, title: "C2: Partner goes first — You follow within 6-12 months", category: "Europe", risk: 3, desc: "Your partner goes to EU first and you follow within 6-12 months; you have time to find an EU job before moving.", consider: "6-12 months apart is hard, you carry both emotional and financial weight, and if partner struggles, you're far away.", steps: ["Agree on a strict timeline for you to join partner.", "You start applying to EU jobs with a clear goal.", "Set regular visits and communication rituals.", "Plan for the emotional and financial pressure."] },
+            { id: 26, title: "C3: Partner goes first — You follow within 12-18 months", category: "Europe", risk: 3, desc: "Your partner goes to EU first and you follow within 12-18 months; you save well in India and find a strong EU offer.", consider: "Longest distance period, high relationship strain risk, and partner's EU life will be very different from yours.", steps: ["Agree on a strict timeline for you to join partner.", "Focus on saving money in India.", "Build your EU-ready profile.", "Set regular visits and communication rituals."] },
+            { id: 27, title: "C4: Partner goes first — You stay in India indefinitely", category: "Risky", risk: 5, desc: "Your partner goes to EU first and you stay in India indefinitely; you avoid EU instability and grow your career in India.", consider: "Relationship damage inevitable, not a real plan (just avoidance), and partner will build a life without you.", steps: ["Have an honest conversation about the relationship future.", "Set a timeline to reassess.", "Plan for the emotional impact.", "Consider other options that keep you together."] },
+            { id: 28, title: "C5: Partner goes first — You do remote EU client work from India", category: "Hybrid", risk: 3, desc: "Your partner goes to EU first and you do remote EU client work from India; EU income from India and you stay in your comfort zone.", consider: "Remote EU work rarely leads to visa, time zone impact on personal life, and not a clear path to EU residence.", steps: ["Target EU companies for remote work.", "Set strict work-hour boundaries.", "Plan regular visits to see partner.", "Use the remote experience to strengthen future EU applications."] },
+            { id: 29, title: "C6: Partner goes first — Partner goes on working holiday or design visa", category: "Europe", risk: 3, desc: "Your partner goes to EU on a working holiday or design visa; relatively accessible for young professionals and gets real EU work experience.", consider: "Not all EU countries have WHV for Indians, time-limited (usually 1-2 years), and no permanence.", steps: ["Check which EU countries offer working holiday/design visas for Indians.", "Plan for the time limit of the visa.", "Help partner build a plan to convert to a permanent visa.", "Set a timeline to reassess your situation."] },
+            { id: 30, title: "C7: Partner goes first — Partner struggles, returns within 6 months", category: "Hybrid", risk: 2, desc: "Your partner goes to EU first but struggles and returns to India within 6 months; real data, no regrets, and you're both in India again quickly.", consider: "Emotionally very hard for partner, financial cost of the experiment, and may cause 'I told you so' tension.", steps: ["Set a budget for the experiment.", "Plan for partner's return if it doesn't work out.", "Have an honest conversation about expectations.", "Use the data to make a more informed next decision."] },
+            { id: 31, title: "C8: Partner goes first — Partner thrives, convinces you with real data", category: "Europe", risk: 3, desc: "Your partner goes to EU first and thrives, convincing you with real data; partner leads and you follow with confidence.", consider: "You have to wait and trust the process, you may miss partner's growth phase, and EU success not guaranteed long-term.", steps: ["Agree on what 'thrives' means (job stability, happiness, etc.).", "You start applying to EU jobs once partner is settled.", "Plan your transition carefully.", "Set a timeline for you to join partner."] },
+            { id: 32, title: "C9: Partner goes first — You visit regularly on tourist visa while applying", category: "Europe", risk: 3, desc: "Your partner goes to EU first and you visit regularly on a tourist visa while applying; you see real EU life first-hand.", consider: "Tourist visa doesn't allow work, frequent travel is expensive, and not sustainable long-term.", steps: ["Plan regular visits to see partner and network.", "Set a budget for travel.", "Use the visits to apply for jobs in person.", "Set a timeline to find a job and join partner permanently."] },
+            { id: 33, title: "C10: Partner goes first — Partner gets EU PR, sponsors you as partner", category: "Risky", risk: 5, desc: "Your partner goes to EU first, gets EU PR, and sponsors you as partner; long-term legal path and partner becomes your anchor.", consider: "EU PR takes 3-5 years typically, very long separation, and relationship must be very strong.", steps: ["Research PR requirements for partner's target country.", "Plan for the long separation period.", "Set regular visits and communication rituals.", "Have a backup plan if the separation is too hard."] },
+            { id: 34, title: "D1: Stay in India — Both find senior roles at top Indian product companies", category: "India", risk: 1, desc: "Stay in India and both find senior roles at top Indian product companies; world-class engineering culture in some and good pay with ESOPs.", consider: "May not satisfy your partner's 'work culture' desire, partner may compare to EU peers, and needs genuine effort to find right company.", steps: ["Create a target list: product companies, funded startups, remote-first orgs in India.", "Negotiate for culture: team quality, manager, WLB, remote/hybrid, growth path.", "Invest in design portfolio + engineering depth; do mock interviews.", "Reassess EU in 6–12 months with stronger resumes."] },
+            { id: 35, title: "D2: Stay in India — Both work for Indian offices of EU MNCs", category: "India", risk: 1, desc: "Stay in India and both work for Indian offices of EU MNCs; European work culture within India and international exposure on resume.", consider: "Still 'India office' (not the EU experience), often siloed from European HQ, and may not fully satisfy partner's goal.", steps: ["Target EU MNCs with offices in India.", "Ask about internal transfer opportunities.", "Build relationships with colleagues in EU offices.", "Reassess EU later with internal transfer options."] },
+            { id: 36, title: "D3: Stay in India — Partner finds remote work for EU design agencies from India", category: "India", risk: 1, desc: "Stay in India and your partner finds remote work for EU design agencies from India; EU-quality work with India lifestyle.", consider: "Not the full 'EU life' partner wants, no community or culture immersion, and freelance income can be inconsistent.", steps: ["Help partner build an EU-focused portfolio.", "Target EU design agencies for remote work.", "Set a timeline to reassess moving to EU.", "Discuss how this fits with partner's long-term goals."] },
+            { id: 37, title: "D4: Stay in India — You find remote work for EU/US tech companies from India", category: "India", risk: 1, desc: "Stay in India and you find remote work for EU/US tech companies from India; 2-3x salary boost and EU experience on resume.", consider: "Time zones can destroy personal life, no visa pathway, and can feel lonely without team.", steps: ["Target EU/US companies for remote work.", "Set strict work-hour boundaries.", "Use the remote experience to strengthen future EU applications.", "Reassess EU later with higher leverage."] },
+            { id: 38, title: "D5: Stay in India — Both work remotely for EU companies from India", category: "India", risk: 1, desc: "Stay in India and both work remotely for EU companies from India; best of both worlds, India quality of life + EU income.", consider: "Both on timezone stress, EU may change remote policies, and this is a compromise (not partner's dream).", steps: ["Both target EU companies for remote work.", "Set strict work-hour boundaries.", "Plan regular check-ins to assess how it's working.", "Reassess EU later if remote policies change."] },
+            { id: 39, title: "D6: Stay in India — Stay 2 more years, gain XP, then EU", category: "India", risk: 1, desc: "Stay in India for 2 more years to gain experience (you hit 6.5 years exp, stronger EU profile), partner builds a stronger UX portfolio, more savings and readiness.", consider: "Partner may feel stalled, 2 years can drag into 5 if not disciplined, and market conditions change.", steps: ["Set a shared 12-month roadmap (skills, portfolio, savings, language).", "Pick a country set; learn the basics of its hiring style (CV format, interview norms).", "Build referrals through online communities; apply to EU roles only after materials are EU-ready.", "Decide at month 9: go aggressive or stay India with upgraded roles."] },
+            { id: 40, title: "D7: Stay in India — Partner joins top Indian UX communities + upskills", category: "India", risk: 1, desc: "Stay in India and your partner joins top Indian UX communities and upskills; better jobs open in India and portfolio becomes EU-ready.", consider: "Still in India (doesn't satisfy EU desire), UX market in India is also tough, and partner may still feel stuck.", steps: ["Help partner find top Indian UX communities.", "Set a plan for partner to upskill.", "Build a stronger EU-ready portfolio.", "Reassess EU later with a stronger profile."] },
+            { id: 41, title: "D8: Stay in India — Both relocate within India to Bangalore/Hyderabad/Pune", category: "India", risk: 1, desc: "Stay in India and both relocate within India to Bangalore/Hyderabad/Pune; better company options and bigger expat community.", consider: "Still India (not partner's EU dream), relocation cost and adjustment, and doesn't resolve the core disagreement.", steps: ["Research Bangalore/Hyderabad/Pune job markets.", "Plan the relocation carefully.", "Target companies with better work cultures.", "Reassess EU later if needed."] },
+            { id: 42, title: "D9: Stay in India — Join an Indian startup with equity/ESOP, build wealth first", category: "India", risk: 2, desc: "Stay in India and join an Indian startup with equity/ESOP to build wealth first; financial upside if startup succeeds and work culture is often flat and startup-like.", consider: "ESOP value highly uncertain, startup work culture is often brutal, and still India.", steps: ["Research startups with strong ESOP plans.", "Negotiate equity carefully.", "Plan for the startup work culture.", "Reassess EU later with more wealth."] },
+            { id: 43, title: "D10: Stay in India — Target EU companies' India offices (Atlassian, Thoughtworks)", category: "India", risk: 1, desc: "Stay in India and target EU companies' India offices (Atlassian, Thoughtworks); international culture, local location, and internal transfers possible later.", consider: "Internal transfer to EU is not guaranteed, may feel like a 'waiting room', and culture can still feel Indian-dominant.", steps: ["Target EU companies with offices in India.", "Ask about internal transfer opportunities.", "Build relationships with colleagues in EU offices.", "Reassess EU later with internal transfer options."] },
+            { id: 44, title: "D11: Stay in India — Partner pivots to product management, better India scope", category: "India", risk: 2, desc: "Stay in India and your partner pivots to product management; PM roles pay better and are more available in India, uses UX skills, and opens doors to EU PM roles later.", consider: "Partner has to give up pure design identity, PM pivot needs 1-2 years, and may not be what partner wants.", steps: ["Help partner explore product management roles.", "Set a plan for partner to pivot.", "Build a PM portfolio.", "Reassess EU later with PM skills."] },
+            { id: 45, title: "E1: Third country — Move to Canada (easier immigration, strong tech demand)", category: "Hybrid", risk: 2, desc: "Move to Canada instead of EU; Express Entry is well-established for Indians, English-speaking, and strong Indian community in Toronto/Vancouver.", consider: "Not EU (different culture goal), winters are brutal, and some EU lovers won't be satisfied with Canada.", steps: ["Check Express Entry eligibility.", "Research cost of living in Toronto/Vancouver.", "Plan for the cold winters.", "Discuss if Canada is an acceptable alternative to EU."] },
+            { id: 46, title: "E2: Third country — Move to UK (Indian community, familiar culture)", category: "Hybrid", risk: 3, desc: "Move to UK instead of EU; Skilled Worker Visa is accessible, English-speaking, and close proximity to EU.", consider: "Post-Brexit EU rights removed, high cost of living (especially London), and not technically EU.", steps: ["Check Skilled Worker Visa requirements.", "Research cost of living in London/other UK cities.", "Target UK companies for jobs.", "Discuss if UK is an acceptable alternative to EU."] },
+            { id: 47, title: "E3: Third country — Move to Dubai/UAE (no income tax, huge Indian expat community)", category: "Hybrid", risk: 2, desc: "Move to Dubai/UAE instead of EU; zero income tax, huge Indian expat population, and easy to get a UAE work visa.", consider: "Not EU culture at all, partner's work culture expectations may not be met, and political/social freedoms limited.", steps: ["Research cost of living in Dubai.", "Target UAE companies for jobs.", "Discuss if UAE is an acceptable alternative to EU.", "Plan for the cultural differences."] },
+            { id: 48, title: "E4: Third country — Move to Singapore (salary, culture, easiest for Indians)", category: "Hybrid", risk: 3, desc: "Move to Singapore instead of EU; closest to EU work culture in Asia, high salaries, and easy Indian integration.", consider: "Very expensive, not EU (partner's original goal), and competitive and fast-paced.", steps: ["Research cost of living in Singapore.", "Target Singapore companies for jobs.", "Discuss if Singapore is an acceptable alternative to EU.", "Plan for the fast-paced environment."] },
+            { id: 49, title: "E5: Third country — Move to Australia (design+dev both in high demand)", category: "Hybrid", risk: 3, desc: "Move to Australia instead of EU; English-speaking, good work-life balance, and design culture is mature.", consider: "Far from India family, expensive, and not EU.", steps: ["Check Australian visa requirements.", "Research cost of living in Australia.", "Target Australian companies for jobs.", "Discuss if Australia is an acceptable alternative to EU."] },
+            { id: 50, title: "E6: Third country — Move to USA eventually (hardest, highest earning)", category: "Risky", risk: 5, desc: "Move to USA eventually instead of EU; highest salaries globally, world-class tech companies, and eventually strongest financial outcome.", consider: "H1B lottery is a nightmare for Indians, EB Green Card wait = decades for Indians, and most stressful immigration path.", steps: ["Research US visa options (H1B, EB, etc.).", "Plan for the long wait times.", "Target US companies for jobs.", "Have a backup plan if US immigration is too hard."] }
+        ];
+
+        let activeFilter = 'all';
+
+        const searchEl = document.getElementById('search');
+        const sortEl = document.getElementById('sort');
+        const chipsEl = document.getElementById('chips');
+        const scenariosGridEl = document.getElementById('scenariosGrid');
+        const kpiCountEl = document.getElementById('kpiCount');
+        const kpiShownEl = document.getElementById('kpiShown');
+
+        function filterAndSort() {
+            const q = searchEl.value?.toLowerCase();
+            let filtered = [...scenarios];
+            
+            if (activeFilter !== 'all') {
+                filtered = filtered.filter(s => s.category === activeFilter);
+            }
+            
+            if (q) {
+                filtered = filtered.filter(s => 
+                    s.title.toLowerCase().includes(q) || 
+                    s.desc.toLowerCase().includes(q) ||
+                    s.consider.toLowerCase().includes(q) ||
+                    s.steps.some(step => step.toLowerCase().includes(q))
+                );
+            }
+            
+            const sort = sortEl.value;
+            if (sort === 'title') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            } else if (sort === 'riskLow') {
+                filtered.sort((a, b) => a.risk - b.risk);
+            } else if (sort === 'riskHigh') {
+                filtered.sort((a, b) => b.risk - a.risk);
+            }
+            
+            kpiCountEl.textContent = scenarios.length;
+            kpiShownEl.textContent = filtered.length;
+            renderScenarios(filtered);
+        }
+
+        function renderScenarios(scenariosToRender) {
+            scenariosGridEl.innerHTML = scenariosToRender.map(s => `
+                <div class="scenario-card">
+                    <div class="scenario-header">
+                        <div>
+                            <div class="scenario-title">${s.id}. ${s.title}</div>
+                        </div>
+                        <span class="scenario-tag tag-${s.category}">${s.category} • Risk ${s.risk}/5</span>
+                    </div>
+                    <div class="scenario-desc">${s.desc}</div>
+                    <div class="scenario-consider">
+                        <strong>Consider:</strong> ${s.consider}
+                    </div>
+                    <div class="scenario-steps">
+                        ${s.steps.map((step, idx) => `
+                            <div class="step-item">
+                                <div class="step-dot"></div>
+                                <div class="step-text">${idx + 1}. ${step}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        searchEl.addEventListener('input', filterAndSort);
+        sortEl.addEventListener('change', filterAndSort);
+        chipsEl.querySelectorAll('.chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                chipsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                activeFilter = chip.dataset.filter;
+                filterAndSort();
+            });
+        });
+
+        filterAndSort();
+    </script>
+</body>
+</html>
